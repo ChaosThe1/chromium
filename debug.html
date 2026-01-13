@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Debug Vertex Tether</title>
+    <style>
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: monospace;
+            padding: 20px;
+        }
+        #log {
+            background: #111;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #0f0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        canvas {
+            border: 2px solid #0ff;
+            display: block;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔍 Vertex Tether Debug</h1>
+    <div id="log">Loading...</div>
+    <canvas id="canvas" width="540" height="960"></canvas>
+
+    <script>
+        const log = document.getElementById('log');
+        function debugLog(msg) {
+            console.log(msg);
+            log.innerHTML += msg + '<br>';
+            log.scrollTop = log.scrollHeight;
+        }
+
+        debugLog('✓ HTML loaded');
+        debugLog('✓ Canvas element: ' + (document.getElementById('canvas') ? 'FOUND' : 'NOT FOUND'));
+    </script>
+
+    <script src="utils.js" onerror="debugLog('✗ ERROR loading utils.js')"></script>
+    <script>debugLog(typeof Vec2 !== 'undefined' ? '✓ utils.js loaded' : '✗ utils.js FAILED');</script>
+
+    <script src="perlin.js" onerror="debugLog('✗ ERROR loading perlin.js')"></script>
+    <script>debugLog(typeof PerlinNoise !== 'undefined' ? '✓ perlin.js loaded' : '✗ perlin.js FAILED');</script>
+
+    <script src="entity.js" onerror="debugLog('✗ ERROR loading entity.js')"></script>
+    <script>debugLog(typeof Entity !== 'undefined' ? '✓ entity.js loaded' : '✗ entity.js FAILED');</script>
+
+    <script src="physics.js" onerror="debugLog('✗ ERROR loading physics.js')"></script>
+    <script>debugLog(typeof PhysicsEngine !== 'undefined' ? '✓ physics.js loaded' : '✗ physics.js FAILED');</script>
+
+    <script src="camera.js" onerror="debugLog('✗ ERROR loading camera.js')"></script>
+    <script>debugLog(typeof Camera !== 'undefined' ? '✓ camera.js loaded' : '✗ camera.js FAILED');</script>
+
+    <script src="vfx.js" onerror="debugLog('✗ ERROR loading vfx.js')"></script>
+    <script>debugLog(typeof VFXManager !== 'undefined' ? '✓ vfx.js loaded' : '✗ vfx.js FAILED');</script>
+
+    <script src="renderer.js" onerror="debugLog('✗ ERROR loading renderer.js')"></script>
+    <script>debugLog(typeof Renderer !== 'undefined' ? '✓ renderer.js loaded' : '✗ renderer.js FAILED');</script>
+
+    <script src="simulator.js" onerror="debugLog('✗ ERROR loading simulator.js')"></script>
+    <script>debugLog(typeof VertexTetherSimulator !== 'undefined' ? '✓ simulator.js loaded' : '✗ simulator.js FAILED');</script>
+
+    <script>
+        debugLog('--- Starting simulation test ---');
+
+        try {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+
+            debugLog('✓ Canvas context: ' + ctx);
+
+            // Draw a test pattern
+            ctx.fillStyle = '#0A0E1A';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#7BEAFF';
+            ctx.beginPath();
+            ctx.arc(270, 480, 50, 0, Math.PI * 2);
+            ctx.fill();
+
+            debugLog('✓ Test circle drawn (if you see a blue circle, rendering works!)');
+
+            // Try to create simulator
+            debugLog('Creating simulator...');
+            const sim = new VertexTetherSimulator({ seed: 42 });
+            debugLog('✓ Simulator created: ' + sim);
+            debugLog('✓ Entities: ' + sim.entities.length);
+            debugLog('✓ Anchors: ' + sim.anchors.length);
+
+            // Create renderer
+            const renderer = new Renderer(canvas, sim.camera);
+            debugLog('✓ Renderer created');
+
+            // Try one update
+            sim.update(0.016);
+            debugLog('✓ Simulator update() works');
+
+            // Try one render
+            sim.render(renderer);
+            debugLog('✓ Simulator render() works');
+            debugLog('');
+            debugLog('🎉 SUCCESS! Everything loaded correctly.');
+            debugLog('The main index.html should work. Check for visual differences.');
+
+        } catch (err) {
+            debugLog('✗✗✗ ERROR: ' + err.message);
+            debugLog('Stack: ' + err.stack);
+        }
+    </script>
+</body>
+</html>
