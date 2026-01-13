@@ -18,20 +18,19 @@
             align-items: center;
             min-height: 100vh;
             font-family: 'Courier New', monospace;
-            overflow: hidden;
+            overflow: auto;
+            padding: 20px;
         }
 
         #container {
             position: relative;
-            width: 1080px;
-            height: 1920px;
-            transform: scale(0.5);
-            transform-origin: center;
+            width: 450px;
+            height: 800px;
         }
 
         #canvas {
-            width: 1080px;
-            height: 1920px;
+            width: 450px;
+            height: 800px;
             background: #0A0E1A;
             box-shadow: 0 0 60px rgba(0, 255, 255, 0.3);
         }
@@ -97,12 +96,18 @@
             color: #FFD58A;
         }
 
-        @media (max-width: 1200px) {
+        @media (max-width: 800px) {
             #container {
-                transform: scale(0.3);
+                width: 300px;
+                height: 533px;
+            }
+            #canvas {
+                width: 300px;
+                height: 533px;
             }
             #controls {
-                font-size: 10px;
+                position: relative;
+                margin-top: 20px;
             }
         }
     </style>
