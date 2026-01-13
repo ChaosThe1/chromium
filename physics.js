@@ -102,7 +102,7 @@ class PhysicsEngine {
         // Check for detach
         const snapThreshold = tether.L0 * entity.tetherSnapMultiplier;
         const perlinRelease = perlin.midNorm(currentTime, entity.id, tether.target.id);
-        const releaseWindow = perlinRelease > 0.72;
+        const releaseWindow = perlinRelease > 0.88;
 
         let shouldDetach = L > snapThreshold || releaseWindow;
         let releaseImpulse = 0;
@@ -138,7 +138,7 @@ class PhysicsEngine {
                 const perlinValue = perlin.midNorm(currentTime, entity.id, anchor.id);
                 const attachProbability = 0.65 + 0.25 * perlinValue;
 
-                if (Math.random() < attachProbability * 0.05) { // Reduce frequency
+                if (Math.random() < attachProbability * 0.4) { // Attachment chance per frame
                     entity.addTether(
                         anchor,
                         entity.restTetherLength,

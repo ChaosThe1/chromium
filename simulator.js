@@ -6,7 +6,7 @@ class VertexTetherSimulator {
             seed: config.seed || null,
             physics_dt: 1/60,
             solver_substeps: 3,
-            damping_global: 0.1,
+            damping_global: 0.05,
             arena_width: 540,
             arena_height: 960,
             ...config
@@ -71,11 +71,24 @@ class VertexTetherSimulator {
             [270, 600]
         ];
 
+        // Initial anchor assignments for each entity
+        const initialAnchors = [0, 1, 2, 4]; // A1, A2, A3, A5
+
         for (let i = 0; i < 4; i++) {
             const archetype = { ...ENTITY_ARCHETYPES[i] };
             archetype.startPos = spawnPositions[i];
 
             const entity = new Entity(archetype);
+
+            // Attach to initial anchor
+            const anchor = this.anchors[initialAnchors[i]];
+            entity.addTether(
+                anchor,
+                entity.restTetherLength,
+                entity.tetherStrength,
+                entity.tetherDamping
+            );
+
             this.entities.push(entity);
         }
     }
