@@ -7,8 +7,8 @@ class VertexTetherSimulator {
             physics_dt: 1/60,
             solver_substeps: 3,
             damping_global: 0.1,
-            arena_width: 900,
-            arena_height: 1600,
+            arena_width: 540,
+            arena_height: 960,
             ...config
         };
 
@@ -51,12 +51,12 @@ class VertexTetherSimulator {
 
     initAnchors() {
         this.anchors = [
-            { id: "A1", basePos: new Vec2(540, 180), driftAmplitude: 25, pos: new Vec2(540, 180) },
-            { id: "A2", basePos: new Vec2(180, 420), driftAmplitude: 30, pos: new Vec2(180, 420) },
-            { id: "A3", basePos: new Vec2(900, 420), driftAmplitude: 30, pos: new Vec2(900, 420) },
-            { id: "A4", basePos: new Vec2(270, 1000), driftAmplitude: 35, pos: new Vec2(270, 1000) },
-            { id: "A5", basePos: new Vec2(810, 1000), driftAmplitude: 35, pos: new Vec2(810, 1000) },
-            { id: "A6", basePos: new Vec2(540, 1480), driftAmplitude: 20, pos: new Vec2(540, 1480) }
+            { id: "A1", basePos: new Vec2(270, 108), driftAmplitude: 15, pos: new Vec2(270, 108) },
+            { id: "A2", basePos: new Vec2(108, 252), driftAmplitude: 18, pos: new Vec2(108, 252) },
+            { id: "A3", basePos: new Vec2(432, 252), driftAmplitude: 18, pos: new Vec2(432, 252) },
+            { id: "A4", basePos: new Vec2(162, 600), driftAmplitude: 21, pos: new Vec2(162, 600) },
+            { id: "A5", basePos: new Vec2(378, 600), driftAmplitude: 21, pos: new Vec2(378, 600) },
+            { id: "A6", basePos: new Vec2(270, 852), driftAmplitude: 12, pos: new Vec2(270, 852) }
         ];
     }
 
@@ -65,10 +65,10 @@ class VertexTetherSimulator {
 
         // Spawn positions (arranged in a pattern)
         const spawnPositions = [
-            [540, 600],
-            [320, 800],
-            [760, 800],
-            [540, 1000]
+            [270, 360],
+            [192, 480],
+            [348, 480],
+            [270, 600]
         ];
 
         for (let i = 0; i < 4; i++) {
@@ -159,7 +159,7 @@ class VertexTetherSimulator {
         this.initAnchors();
         this.initEntities();
         this.vfxManager.clear();
-        this.camera.pos = new Vec2(540, 960);
+        this.camera.pos = new Vec2(270, 480);
         this.camera.zoom = 1.0;
     }
 

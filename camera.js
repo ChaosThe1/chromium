@@ -2,8 +2,8 @@
 
 class Camera {
     constructor(config) {
-        this.pos = new Vec2(540, 960);
-        this.targetPos = new Vec2(540, 960);
+        this.pos = new Vec2(270, 480);
+        this.targetPos = new Vec2(270, 480);
         this.zoom = 1.0;
         this.targetZoom = 1.0;
 

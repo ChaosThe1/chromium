@@ -142,22 +142,22 @@ class Entity {
     }
 }
 
-// Entity archetypes
+// Entity archetypes (scaled for 540x960 canvas)
 const ENTITY_ARCHETYPES = [
     {
         id: "E1",
         name: "GlintCore",
         color: "#7BEAFF",
         mass: 1.0,
-        radius_px: 44,
-        maxSpeed_px_s: 2200,
-        restTetherLength_px: 170,
+        radius_px: 22,
+        maxSpeed_px_s: 1320,
+        restTetherLength_px: 102,
         tetherStrength_k: 380,
         tetherDamping: 0.1,
         maxTethers: 2,
         tetherSnapMultiplier: 2.2,
         restitution: 1.03,
-        trailBaseWidth_px: 12,
+        trailBaseWidth_px: 7,
         hp: 1000
     },
     {
@@ -165,15 +165,15 @@ const ENTITY_ARCHETYPES = [
         name: "ArcSprite",
         color: "#B8FF7A",
         mass: 0.72,
-        radius_px: 38,
-        maxSpeed_px_s: 2600,
-        restTetherLength_px: 140,
+        radius_px: 19,
+        maxSpeed_px_s: 1560,
+        restTetherLength_px: 84,
         tetherStrength_k: 520,
         tetherDamping: 0.08,
         maxTethers: 2,
         tetherSnapMultiplier: 2.4,
         restitution: 1.05,
-        trailBaseWidth_px: 10,
+        trailBaseWidth_px: 6,
         hp: 850
     },
     {
@@ -181,15 +181,15 @@ const ENTITY_ARCHETYPES = [
         name: "WhipNode",
         color: "#FFD58A",
         mass: 0.85,
-        radius_px: 40,
-        maxSpeed_px_s: 2400,
-        restTetherLength_px: 150,
+        radius_px: 20,
+        maxSpeed_px_s: 1440,
+        restTetherLength_px: 90,
         tetherStrength_k: 560,
         tetherDamping: 0.06,
         maxTethers: 2,
         tetherSnapMultiplier: 2.5,
         restitution: 1.04,
-        trailBaseWidth_px: 14,
+        trailBaseWidth_px: 8,
         hp: 900
     },
     {
@@ -197,15 +197,15 @@ const ENTITY_ARCHETYPES = [
         name: "BloomWeft",
         color: "#C88CFF",
         mass: 1.1,
-        radius_px: 50,
-        maxSpeed_px_s: 2100,
-        restTetherLength_px: 170,
+        radius_px: 25,
+        maxSpeed_px_s: 1260,
+        restTetherLength_px: 102,
         tetherStrength_k: 420,
         tetherDamping: 0.12,
         maxTethers: 2,
         tetherSnapMultiplier: 2.2,
         restitution: 1.02,
-        trailBaseWidth_px: 16,
+        trailBaseWidth_px: 9,
         hp: 1100
     }
 ];
