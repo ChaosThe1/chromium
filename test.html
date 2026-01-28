@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test</title>
+</head>
+<body>
+    <h1>Testing JavaScript</h1>
+    <div id="output"></div>
+    <script>
+        console.log("JavaScript is working!");
+        document.getElementById('output').innerHTML = "If you see this, JavaScript works!";
+
+        // Test if all files load
+        console.log("Testing dependencies...");
+        console.log("Vec2:", typeof Vec2);
+        console.log("PerlinNoise:", typeof PerlinNoise);
+        console.log("Entity:", typeof Entity);
+    </script>
+    <script src="utils.js"></script>
+    <script src="perlin.js"></script>
+    <script src="entity.js"></script>
+    <script>
+        setTimeout(() => {
+            console.log("After loading:");
+            console.log("Vec2:", typeof Vec2);
+            console.log("PerlinNoise:", typeof PerlinNoise);
+            console.log("Entity:", typeof Entity);
+
+            if (typeof Vec2 !== 'undefined') {
+                alert("Files loaded successfully! Check main index.html");
+            } else {
+                alert("ERROR: Files not loading. Check console for details.");
+            }
+        }, 100);
+    </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertex Tether — Claude Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Courier New', monospace;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        #container {
+            position: relative;
+            width: 450px;
+            height: 800px;
+        }
+
+        #canvas {
+            width: 450px;
+            height: 800px;
+            background: #0A0E1A;
+            box-shadow: 0 0 60px rgba(0, 255, 255, 0.3);
+        }
+
+        #controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(10, 14, 26, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #7BEAFF;
+            color: #7BEAFF;
+            z-index: 1000;
+            max-width: 300px;
+        }
+
+        #controls h3 {
+            margin-bottom: 15px;
+            color: #B8FF7A;
+        }
+
+        #controls label {
+            display: block;
+            margin: 10px 0 5px;
+            font-size: 12px;
+        }
+
+        #controls input[type="range"] {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        #controls input[type="number"] {
+            width: 100%;
+            background: #1a1e2a;
+            border: 1px solid #7BEAFF;
+            color: #7BEAFF;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        #controls button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #7BEAFF;
+            border: none;
+            border-radius: 4px;
+            color: #0A0E1A;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        #controls button:hover {
+            background: #B8FF7A;
+        }
+
+        .stat {
+            font-size: 11px;
+            margin: 5px 0;
+            color: #FFD58A;
+        }
+
+        @media (max-width: 800px) {
+            #container {
+                width: 300px;
+                height: 533px;
+            }
+            #canvas {
+                width: 300px;
+                height: 533px;
+            }
+            #controls {
+                position: relative;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <canvas id="canvas" width="540" height="960"></canvas>
+    </div>
+
+    <div id="controls">
+        <h3>⚡ Vertex Tether</h3>
+
+        <label>Seed (blank = random):</label>
+        <input type="number" id="seedInput" placeholder="e.g. 42">
+
+        <button id="restartBtn">Restart Simulation</button>
+
+        <label>Spring Stiffness: <span id="springVal">380</span></label>
+        <input type="range" id="springK" min="200" max="700" value="380">
+
+        <label>Entity Mass: <span id="massVal">1.0</span></label>
+        <input type="range" id="entityMass" min="0.5" max="2.0" step="0.1" value="1.0">
+
+        <label>Release Factor: <span id="releaseVal">1.30</span></label>
+        <input type="range" id="releaseFactor" min="1.0" max="2.0" step="0.05" value="1.30">
+
+        <label>Time Scale: <span id="timeScaleVal">1.0</span></label>
+        <input type="range" id="timeScale" min="0.1" max="2.0" step="0.1" value="1.0">
+
+        <button id="pauseBtn">Pause</button>
+
+        <div class="stat">FPS: <span id="fps">60</span></div>
+        <div class="stat">Particles: <span id="particles">0</span></div>
+        <div class="stat">LOD: <span id="lod">TIER_0</span></div>
+        <div class="stat">Time: <span id="simTime">0.0</span>s</div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="perlin.js"></script>
+    <script src="entity.js"></script>
+    <script src="physics.js"></script>
+    <script src="camera.js"></script>
+    <script src="vfx.js"></script>
+    <script src="renderer.js"></script>
+    <script src="simulator.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
